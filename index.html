@@ -312,7 +312,9 @@ footer .venue{color:#8B757B}
   var dEl = $('date');
   var t = today();
   dEl.min = iso(t);
-  dEl.value = iso(new Date(t.getTime() + 86400000));
+  /* default to tonight while there is still evening left, otherwise tomorrow */
+  var nowH = new Date().getHours();
+  dEl.value = iso(nowH < 21 ? t : new Date(t.getTime() + 86400000));
   dEl.max = iso(new Date(t.getFullYear()+1, 11, 31));
 
   /* ---------- phone: digits only ---------- */
